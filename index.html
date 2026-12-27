@@ -463,6 +463,39 @@
     </div>
   </div>
 
+  <!-- Add Project Modal (localStorage) -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-stoneBg dark:bg-stoneDark border border-ink dark:border-stoneBg/60 max-w-xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="sticky top-0 bg-stoneBg/95 dark:bg-stoneDark/95 backdrop-blur px-6 py-4 border-b rule flex items-center justify-between">
+        <h3 class="text-lg font-semibold tracking-[-0.02em]">Add New Project</h3>
+        <button onclick="closeAddModal()" aria-label="Close modal" class="p-1.5 border border-ink/40 dark:border-stoneBg/40 hover:bg-ink hover:text-stoneBg dark:hover:bg-stoneBg dark:hover:text-stoneDark transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="add-project-form" class="p-6 space-y-4">
+        <input required id="inp-title" type="text" placeholder="Project Title *" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <select id="inp-category" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none">
+            <option value="Tech & Engineering">Tech &amp; Engineering</option>
+            <option value="Ethics of AI">Ethics of AI</option>
+          </select>
+          <input required id="inp-date" type="text" placeholder="Date / Term (e.g. Spring 2027) *" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+        </div>
+        <input required id="inp-summary" type="text" placeholder="Short summary *" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+        <textarea required id="inp-description" rows="4" placeholder="Detailed methodology & context *" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg resize-none"></textarea>
+        <input id="inp-metrics" type="text" placeholder="Key metrics / outcomes (optional)" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+        <input id="inp-tags" type="text" placeholder="Tags (comma-separated, e.g. Python, AI Ethics)" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input id="inp-attachment-label" type="text" placeholder="Attachment Label (e.g. Research Poster)" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+          <input id="inp-attachment-url" type="text" placeholder="Attachment File or URL (e.g. ./my_poster.pdf or Google Drive link)" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+        </div>
+        <div class="pt-2 flex justify-end gap-3">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2 text-[11px] uppercase tracking-[0.1em] font-semibold text-muted dark:text-stoneBg/70 hover:text-ink dark:hover:text-stoneBg">Cancel</button>
+          <button type="submit" class="px-5 py-2 bg-ink text-stoneBg dark:bg-stoneBg dark:text-stoneDark text-[11px] uppercase tracking-[0.1em] font-semibold hover:opacity-80">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script>
     const DEFAULT_PROJECTS = [
