@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rachele Lavagno — Civil Engineering &amp; Ethical AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Crisp Swiss neo-grotesque typography: Inter with full italic range -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            stoneBg: '#CFC9BF',
+            stoneCard: '#DAD4CA',
+            stoneDark: '#141311',
+            stoneDarkCard: '#1E1C19',
+            ink: '#111111',
+            muted: '#4A4640',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #CFC9BF;
+      color: #111111;
+    }
+    .dark body {
+      background-color: #141311;
+      color: #CFC9BF;
+    }
+    .rule {
+      border-color: rgba(17, 17, 17, 0.22);
+    }
+    .dark .rule {
+      border-color: rgba(207, 201, 191, 0.22);
+    }
+    .editorial-link {
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+    .editorial-link-thick {
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 5px;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(17, 17, 17, 0.28); }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(207, 201, 191, 0.28); }
+  </style>
+</head>
+<body class="font-sans antialiased transition-colors duration-300 selection:bg-ink selection:text-stoneBg dark:selection:bg-stoneBg dark:selection:text-stoneDark">
+
+  <!-- Minimal Editorial Top Bar: 01/HEY  02/ABOUT  03/PROJECTS  04/CONTACT -->
+  <header class="sticky top-0 z-40 w-full bg-stoneBg/92 dark:bg-stoneDark/92 backdrop-blur-md border-b rule">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-14 flex items-center justify-between text-[12px] font-medium tracking-[0.06em] uppercase">
+      <nav class="hidden md:flex items-center justify-between w-full pr-6">
+        <a href="#hey" class="editorial-link hover:opacity-60 transition-opacity">01/HEY</a>
+        <a href="#about" class="hover:underline underline-offset-4 hover:opacity-70 transition-all">02/ABOUT</a>
+        <a href="#projects" class="hover:underline underline-offset-4 hover:opacity-70 transition-all">03/PROJECTS</a>
+        <a href="#contact" class="hover:underline underline-offset-4 hover:opacity-70 transition-all">04/CONTACT</a>
+      </nav>
+
+      <!-- Mobile Brand -->
+      <a href="#hey" class="md:hidden font-semibold tracking-[0.08em]">01/HEY</a>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="theme-toggle" aria-label="Toggle dark mode" class="px-2.5 py-1 border border-ink/40 dark:border-stoneBg/40 text-[10px] font-semibold tracking-[0.12em] uppercase hover:bg-ink hover:text-stoneBg dark:hover:bg-stoneBg dark:hover:text-stoneDark transition-colors">
+          <span class="dark:hidden">DARK</span>
+          <span class="hidden dark:inline">LIGHT</span>
+        </button>
+        <button id="mobile-menu-btn" aria-label="Open menu" class="md:hidden p-1 border border-ink/40 dark:border-stoneBg/40">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-t rule bg-stoneBg dark:bg-stoneDark px-5 py-4 space-y-3 text-xs font-medium uppercase tracking-[0.1em]">
+      <a href="#hey" class="mobile-link block py-1">01/HEY</a>
+      <a href="#about" class="mobile-link block py-1">02/ABOUT</a>
+      <a href="#projects" class="mobile-link block py-1">03/PROJECTS</a>
+      <a href="#contact" class="mobile-link block py-1">04/CONTACT</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 / HEY — Asymmetric Swiss Editorial Hero -->
+    <section id="hey" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16 border-b rule">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+
+        <!-- Left & Center Editorial Column -->
+        <div class="lg:col-span-7 flex flex-col justify-between lg:pb-10">
+          <div>
+            <h1 class="text-[clamp(2.05rem,3.65vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink dark:text-stoneBg">
+              <em class="italic font-semibold">Rachele</em> Lavagno is an engineering student focused on AI applications &amp; sustainable tech. Incoming Roadway Intern @ <a href="#about" class="inline-block editorial-link-thick hover:opacity-65 transition-opacity">↗HDR</a>
+            </h1>
+          </div>
+
+          <!-- Lower Row: Asterisk Footnote Left + Intro Bio Center -->
+          <div class="mt-8 lg:mt-10 pt-5 border-t rule grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
+            <div class="sm:col-span-4 flex items-start gap-2 text-[11px] leading-[1.5] text-muted dark:text-stoneBg/70">
+              <span class="text-xl leading-none font-bold text-ink dark:text-stoneBg">*</span>
+              <p>
+                Originally from Turin, Italy.<br />
+                Studied in <em class="italic">Australia</em> &amp; the <em class="italic">U.S.</em>
+              </p>
+            </div>
+
+            <div class="sm:col-span-8 text-[13px] leading-[1.6] font-normal text-ink/85 dark:text-stoneBg/85">
+              <p>Pursuing a dual degree in Civil Engineering (Environmental Concentration) and Computer Science with a Mathematics minor at Duquesne University in Pittsburgh, PA. Dedicated to bridging sustainable infrastructure, software, and AI to build practical, real-world solutions.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Editorial Portrait Frame + Quick Links -->
+        <div class="lg:col-span-5 flex flex-col items-start lg:items-end justify-start gap-3">
+          <div class="w-full max-w-md aspect-[4/5] bg-stoneCard dark:bg-stoneDarkCard border border-ink dark:border-stoneBg/60 overflow-hidden relative group">
+            <img
+              src="./EE39FB28-BBFB-4F8A-AC69-4D4AA1C35141.jpeg"
+              alt="Rachele Lavagno portrait"
+              onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='./IMG_6807 2.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+              class="w-full h-full object-cover object-top grayscale contrast-110 transition-all duration-500 ease-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-[1.02]"
+            />
+            <div class="hidden w-full h-full flex-col items-center justify-center p-6 text-center">
+              <span class="text-5xl font-bold tracking-[-0.04em] text-ink dark:text-stoneBg">RL</span>
+              <span class="text-[11px] uppercase tracking-[0.14em] text-muted dark:text-stoneBg/60 mt-3">Place portrait image in the same folder</span>
+            </div>
+          </div>
+
+          <div class="w-full max-w-md flex items-center justify-between text-[12px] font-medium tracking-[0.04em] pt-1">
+            <a href="https://www.linkedin.com/in/rachele-lavagno-817290354/" target="_blank" rel="noopener noreferrer" class="editorial-link hover:opacity-60 transition-opacity">
+              ↗ LinkedIn
+            </a>
+            <a href="./CVRL.pdf" target="_blank" rel="noopener noreferrer" class="editorial-link hover:opacity-60 transition-opacity">
+              ↗ Resume
+            </a>
+            <a href="mailto:lavagnor@duq.edu" class="editorial-link hover:opacity-60 transition-opacity">
+              ↗ Email
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 02 / ABOUT & EXPERIENCE -->
+    <section id="about" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 border-b rule">
+      <div class="flex flex-wrap items-baseline justify-between gap-4 border-b rule pb-4 mb-12">
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em]">
+          02/ABOUT <em class="italic font-normal text-muted dark:text-stoneBg/70">&amp; Experience</em>
+        </h2>
+        <div class="flex items-center gap-4">
+          <span class="hidden sm:inline text-[11px] uppercase tracking-[0.12em] text-muted dark:text-stoneBg/65">Duquesne Univ. · GPA 3.98</span>
+          <a href="./CVRL.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 border border-ink dark:border-stoneBg px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] hover:bg-ink hover:text-stoneBg dark:hover:bg-stoneBg dark:hover:text-stoneDark transition-colors">
+            ↗ RESUME (PDF)
+          </a>
+        </div>
+      </div>
+
+      <!-- Structured Two-Column Card & Timeline Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+
+        <!-- Left Column: Education Cards -->
+        <div class="lg:col-span-5">
+          <h3 class="text-[11px] uppercase tracking-[0.16em] text-muted dark:text-stoneBg/65 font-semibold mb-5">Education</h3>
+          <div class="space-y-4">
+            <!-- Duquesne University -->
+            <div class="bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-lg p-5">
+              <div class="flex justify-between items-baseline gap-2 text-[11px] uppercase tracking-[0.08em] text-muted dark:text-stoneBg/65 mb-1.5">
+                <span>Pittsburgh, PA</span>
+                <span>May 2029 (Expected)</span>
+              </div>
+              <h4 class="font-semibold text-[16px] tracking-[-0.01em] text-ink dark:text-stoneBg">Duquesne University</h4>
+              <p class="text-[13px] leading-relaxed text-ink/85 dark:text-stoneBg/85 mt-1.5">
+                B.S. in Civil Engineering (Environmental Concentration) &amp; B.A. in Computer Science; Minor in Mathematics
+              </p>
+              <p class="text-[12px] font-medium text-muted dark:text-stoneBg/70 mt-2.5 pt-2.5 border-t rule">
+                Honors College &bull; Dean's List, 4/4 semesters &bull; <strong class="text-ink dark:text-stoneBg">GPA: 3.98</strong>
+              </p>
+            </div>
+
+            <!-- Miami High School -->
+            <div class="bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-lg p-5">
+              <div class="flex justify-between items-baseline gap-2 text-[11px] uppercase tracking-[0.08em] text-muted dark:text-stoneBg/65 mb-1.5">
+                <span>Gold Coast, Australia</span>
+                <span>Jan 2023 – Jul 2023</span>
+              </div>
+              <h4 class="font-semibold text-[16px] tracking-[-0.01em] text-ink dark:text-stoneBg">Miami High School</h4>
+              <p class="text-[13px] text-ink/80 dark:text-stoneBg/80 mt-1">Study Abroad</p>
+            </div>
+
+            <!-- Liceo Scientifico Galileo Ferraris -->
+            <div class="bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-lg p-5">
+              <div class="flex justify-between items-baseline gap-2 text-[11px] uppercase tracking-[0.08em] text-muted dark:text-stoneBg/65 mb-1.5">
+                <span>Turin, Italy</span>
+                <span>2019 – 2024</span>
+              </div>
+              <h4 class="font-semibold text-[16px] tracking-[-0.01em] text-ink dark:text-stoneBg">Liceo Scientifico Galileo Ferraris</h4>
+              <p class="text-[13px] text-ink/80 dark:text-stoneBg/80 mt-1">Secondary Education</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Experience Vertical Timeline -->
+        <div class="lg:col-span-7">
+          <h3 class="text-[11px] uppercase tracking-[0.16em] text-muted dark:text-stoneBg/65 font-semibold mb-5">Experience</h3>
+          <div class="relative border-l border-ink/25 dark:border-stoneBg/25 pl-6 sm:pl-8 space-y-5 ml-1.5">
+
+            <!-- HDR -->
+            <div class="relative bg-stoneCard dark:bg-stoneDarkCard border border-ink/40 dark:border-stoneBg/40 rounded-lg p-5">
+              <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-3 h-3 rounded-full bg-ink dark:bg-stoneBg ring-4 ring-stoneBg dark:ring-stoneDark"></span>
+              <div class="flex flex-wrap justify-between items-baseline gap-2 text-[11px] uppercase tracking-[0.08em] text-muted dark:text-stoneBg/65 mb-1.5">
+                <span>Pittsburgh, PA</span>
+                <span>Summer 2027</span>
+              </div>
+              <h4 class="text-[16px] sm:text-[17px] font-semibold tracking-[-0.02em] text-ink dark:text-stoneBg">
+                Incoming Roadway Engineering Intern — <em class="italic">HDR</em>
+              </h4>
+              <p class="text-[13px] leading-relaxed text-ink/80 dark:text-stoneBg/80 mt-1.5">
+                Accepted offer to join HDR's roadway engineering team.
+              </p>
+            </div>
+
+            <!-- Grefenstette Center -->
+            <div class="relative bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-lg p-5">
+              <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-2.5 h-2.5 rounded-full bg-muted dark:bg-stoneBg/70 ring-4 ring-stoneBg dark:ring-stoneDark"></span>
+              <div class="flex flex-wrap justify-between items-baseline gap-2 text-[11px] uppercase tracking-[0.08em] text-muted dark:text-stoneBg/65 mb-1.5">
+                <span>Pittsburgh, PA</span>
+                <span>Aug 2026 – Present</span>
+              </div>
+              <h4 class="text-[16px] sm:text-[17px] font-semibold tracking-[-0.02em] text-ink dark:text-stoneBg">
+                Undergraduate Research Scholar — Carl G. Grefenstette Center for Ethics
+              </h4>
+              <p class="text-[13px] leading-relaxed text-ink/80 dark:text-stoneBg/80 mt-1.5">
+                Researching <em class="italic">AI Ethics</em>, focusing on the environmental sustainability, water, and energy footprint of AI data centers.
+              </p>
+            </div>
+
+            <!-- Allegheny County Department of Public Works -->
+            <div class="relative bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-lg p-5">
+              <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-2.5 h-2.5 rounded-full bg-muted dark:bg-stoneBg/70 ring-4 ring-stoneBg dark:ring-stoneDark"></span>
+              <div class="flex flex-wrap justify-between items-baseline gap-2 text-[11px] uppercase tracking-[0.08em] text-muted dark:text-stoneBg/65 mb-1.5">
+                <span>Pittsburgh, PA</span>
+                <span>May 2026 – Dec 2026</span>
+              </div>
+              <h4 class="text-[16px] sm:text-[17px] font-semibold tracking-[-0.02em] text-ink dark:text-stoneBg">
+                Engineering Intern — Allegheny County Dept. of Public Works
+              </h4>
+              <p class="text-[13px] leading-relaxed text-ink/80 dark:text-stoneBg/80 mt-1.5">
+                Assisted in bridge and roadway infrastructure projects; used ArcGIS, ArcGIS Pro, and ConnectExplore for asset management; conducted field inspections and collaborated with PennDOT and consultants.
+              </p>
+            </div>
+
+            <!-- ESPN -->
+            <div class="relative bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-lg p-5">
+              <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-2.5 h-2.5 rounded-full bg-muted dark:bg-stoneBg/70 ring-4 ring-stoneBg dark:ring-stoneDark"></span>
+              <div class="flex flex-wrap justify-between items-baseline gap-2 text-[11px] uppercase tracking-[0.08em] text-muted dark:text-stoneBg/65 mb-1.5">
+                <span>Pittsburgh, PA</span>
+                <span>Aug 2024 – Present</span>
+              </div>
+              <h4 class="text-[16px] sm:text-[17px] font-semibold tracking-[-0.02em] text-ink dark:text-stoneBg">
+                Cameraman and Graphic Designer — ESPN
+              </h4>
+              <p class="text-[13px] leading-relaxed text-ink/80 dark:text-stoneBg/80 mt-1.5">
+                Live sports broadcast camera operation and on-air graphic design for ESPN+ productions.
+              </p>
+            </div>
+
+            <!-- Juventus Soccer Club -->
+            <div class="relative bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-lg p-5">
+              <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-2.5 h-2.5 rounded-full bg-muted dark:bg-stoneBg/70 ring-4 ring-stoneBg dark:ring-stoneDark"></span>
+              <div class="flex flex-wrap justify-between items-baseline gap-2 text-[11px] uppercase tracking-[0.08em] text-muted dark:text-stoneBg/65 mb-1.5">
+                <span>Turin, Italy</span>
+                <span>Jan 2023 – Aug 2024</span>
+              </div>
+              <h4 class="text-[16px] sm:text-[17px] font-semibold tracking-[-0.02em] text-ink dark:text-stoneBg">
+                Hospitality Hostess — Juventus Soccer Club
+              </h4>
+              <p class="text-[13px] leading-relaxed text-ink/80 dark:text-stoneBg/80 mt-1.5">
+                Supported guest services and VIP hospitality operations during match days.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Strip: Leadership & Activities + Technical Skills + Languages -->
+      <div class="mt-10 pt-8 border-t rule grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5">
+          <h3 class="text-[11px] uppercase tracking-[0.16em] text-muted dark:text-stoneBg/65 font-semibold mb-3.5">Leadership &amp; Activities</h3>
+          <div class="flex flex-wrap gap-2 text-[12px]">
+            <span class="px-3 py-1.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md"><strong>D1 Duquesne Triathlon Team</strong> · Captain &amp; SAAC</span>
+            <span class="px-3 py-1.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md">Italian Junior Triathlon National Team</span>
+            <span class="px-3 py-1.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md">Duquesne Build Leadership Program</span>
+            <span class="px-3 py-1.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md">SWE</span>
+            <span class="px-3 py-1.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md">ESWP</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4">
+          <h3 class="text-[11px] uppercase tracking-[0.16em] text-muted dark:text-stoneBg/65 font-semibold mb-3.5">Technical Skills</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md text-[11px] font-medium">Java</span>
+            <span class="px-2.5 py-1 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md text-[11px] font-medium">MATLAB</span>
+            <span class="px-2.5 py-1 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md text-[11px] font-medium">Python</span>
+            <span class="px-2.5 py-1 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md text-[11px] font-medium">ArcGIS</span>
+            <span class="px-2.5 py-1 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md text-[11px] font-medium">SolidWorks</span>
+            <span class="px-2.5 py-1 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md text-[11px] font-medium">Civil 3D</span>
+            <span class="px-2.5 py-1 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md text-[11px] font-medium">Maple</span>
+            <span class="px-2.5 py-1 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md text-[11px] font-medium">Google Earth Engine</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="text-[11px] uppercase tracking-[0.16em] text-muted dark:text-stoneBg/65 font-semibold mb-3.5">Languages</h3>
+          <div class="space-y-1.5 text-[12px]">
+            <div class="px-3 py-1.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md flex items-center justify-between gap-2">
+              <strong class="text-ink dark:text-stoneBg">Italian</strong>
+              <span class="text-muted dark:text-stoneBg/70">Native Proficiency</span>
+            </div>
+            <div class="px-3 py-1.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/25 dark:border-stoneBg/25 rounded-md flex items-center justify-between gap-2">
+              <strong class="text-ink dark:text-stoneBg">English</strong>
+              <span class="text-muted dark:text-stoneBg/70">Full Professional</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / PROJECTS -->
+    <section id="projects" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 border-b rule">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b rule pb-5 mb-10">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em]">
+            03/PROJECTS <em class="italic font-normal text-muted dark:text-stoneBg/70">Selected Work</em>
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex flex-wrap items-center gap-1 text-[11px] font-medium uppercase tracking-[0.08em]">
+            <button data-filter="All" class="filter-tab px-3 py-1.5 border border-ink dark:border-stoneBg bg-ink text-stoneBg dark:bg-stoneBg dark:text-stoneDark transition-colors">
+              ALL <span id="count-all" class="opacity-70 ml-0.5"></span>
+            </button>
+            <button data-filter="Tech & Engineering" class="filter-tab px-3 py-1.5 border border-ink/30 dark:border-stoneBg/30 hover:border-ink dark:hover:border-stoneBg transition-colors">
+              TECH &amp; ENGINEERING <span id="count-tech" class="opacity-70 ml-0.5"></span>
+            </button>
+            <button data-filter="Ethics of AI" class="filter-tab px-3 py-1.5 border border-ink/30 dark:border-stoneBg/30 hover:border-ink dark:hover:border-stoneBg transition-colors">
+              ETHICS OF AI <span id="count-ethics" class="opacity-70 ml-0.5"></span>
+            </button>
+          </div>
+
+          <button id="open-add-project-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-ink dark:border-stoneBg text-[11px] font-semibold uppercase tracking-[0.08em] hover:bg-ink hover:text-stoneBg dark:hover:bg-stoneBg dark:hover:text-stoneDark transition-colors">
+            + ADD PROJECT
+          </button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+    </section>
+
+    <!-- 04 / CONTACT -->
+    <section id="contact" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7">
+          <div class="text-[11px] uppercase tracking-[0.16em] text-muted dark:text-stoneBg/65 font-semibold mb-4">04/CONTACT</div>
+          <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.06] mb-5">
+            Let's build <em class="italic font-normal">something</em><br />meaningful together.
+          </h2>
+          <p class="text-[14px] sm:text-[15px] leading-relaxed text-muted dark:text-stoneBg/80 max-w-xl mb-8">
+            Open to collaborations on AI applications, building AI-powered tools, and interdisciplinary research at the intersection of technology and sustainability.
+          </p>
+
+          <div class="flex flex-col items-start gap-4 text-xl sm:text-3xl font-medium tracking-[-0.02em]">
+            <div class="flex items-center gap-3 flex-wrap">
+              <a href="mailto:lavagnor@duq.edu" class="editorial-link-thick hover:opacity-60 transition-opacity">
+                ↗ lavagnor@duq.edu
+              </a>
+              <button onclick="copyEmail()" class="text-[10px] uppercase tracking-[0.12em] font-semibold px-2.5 py-1 border border-ink/40 dark:border-stoneBg/40 hover:bg-ink hover:text-stoneBg dark:hover:bg-stoneBg dark:hover:text-stoneDark transition-colors">
+                <span id="copy-label">Copy</span>
+              </button>
+            </div>
+            <a href="https://www.linkedin.com/in/rachele-lavagno-817290354/" target="_blank" rel="noopener noreferrer" class="editorial-link-thick hover:opacity-60 transition-opacity">
+              ↗ LinkedIn
+            </a>
+            <a href="./CVRL.pdf" target="_blank" rel="noopener noreferrer" class="editorial-link-thick hover:opacity-60 transition-opacity">
+              ↗ Resume (PDF)
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 lg:pt-10 space-y-3 text-[14px]">
+          <div class="flex justify-between border-b rule pb-3">
+            <span class="text-muted dark:text-stoneBg/65 uppercase text-[11px] tracking-[0.12em]">Phone</span>
+            <a href="tel:4129014375" class="font-medium hover:underline">(412) 901-4375</a>
+          </div>
+          <div class="flex justify-between border-b rule pb-3">
+            <span class="text-muted dark:text-stoneBg/65 uppercase text-[11px] tracking-[0.12em]">Location</span>
+            <span class="font-medium">Pittsburgh, PA</span>
+          </div>
+          <div class="flex justify-between border-b rule pb-3">
+            <span class="text-muted dark:text-stoneBg/65 uppercase text-[11px] tracking-[0.12em]">Origin</span>
+            <span class="font-medium">Turin, Italy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t rule py-6">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] uppercase tracking-[0.1em] text-muted dark:text-stoneBg/60">
+      <div>&copy; 2026 Rachele Lavagno</div>
+      <div>Civil Engineering · Computer Science · Ethical AI</div>
+    </div>
+  </footer>
+
+  <!-- Editorial Project Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-stoneBg dark:bg-stoneDark border border-ink dark:border-stoneBg/60 max-w-2xl w-full max-h-[88vh] overflow-y-auto">
+      <div class="sticky top-0 bg-stoneBg/95 dark:bg-stoneDark/95 backdrop-blur px-6 py-4 border-b rule flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-category" class="inline-block text-[10px] uppercase tracking-[0.12em] font-semibold px-2 py-0.5 border border-ink/40 dark:border-stoneBg/40 mb-2"></span>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-semibold tracking-[-0.02em] leading-snug"></h3>
+          <p id="modal-date" class="text-[11px] uppercase tracking-[0.1em] text-muted dark:text-stoneBg/65 mt-1"></p>
+        </div>
+        <button onclick="closeDetailModal()" aria-label="Close modal" class="p-1.5 border border-ink/40 dark:border-stoneBg/40 hover:bg-ink hover:text-stoneBg dark:hover:bg-stoneBg dark:hover:text-stoneDark transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div>
+          <h4 class="text-[10px] uppercase tracking-[0.16em] text-muted dark:text-stoneBg/65 font-semibold mb-2">Methodology &amp; Context</h4>
+          <p id="modal-description" class="text-[13px] leading-relaxed whitespace-pre-line"></p>
+        </div>
+        <div id="modal-metrics-wrap" class="p-4 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30">
+          <h4 class="text-[10px] uppercase tracking-[0.16em] text-muted dark:text-stoneBg/65 font-semibold mb-1.5">Key Metrics &amp; Outcomes</h4>
+          <p id="modal-metrics" class="text-[13px] leading-relaxed font-medium"></p>
+        </div>
+        <div id="modal-attachments-wrap" class="hidden">
+          <h4 class="text-[10px] uppercase tracking-[0.16em] text-muted dark:text-stoneBg/65 font-semibold mb-2">Documents &amp; Posters</h4>
+          <div id="modal-attachments" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div>
+          <h4 class="text-[10px] uppercase tracking-[0.16em] text-muted dark:text-stoneBg/65 font-semibold mb-2">Tools &amp; Tags</h4>
+          <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Project Modal (localStorage) -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-stoneBg dark:bg-stoneDark border border-ink dark:border-stoneBg/60 max-w-xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="sticky top-0 bg-stoneBg/95 dark:bg-stoneDark/95 backdrop-blur px-6 py-4 border-b rule flex items-center justify-between">
+        <h3 class="text-lg font-semibold tracking-[-0.02em]">Add New Project</h3>
+        <button onclick="closeAddModal()" aria-label="Close modal" class="p-1.5 border border-ink/40 dark:border-stoneBg/40 hover:bg-ink hover:text-stoneBg dark:hover:bg-stoneBg dark:hover:text-stoneDark transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="add-project-form" class="p-6 space-y-4">
+        <input required id="inp-title" type="text" placeholder="Project Title *" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <select id="inp-category" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none">
+            <option value="Tech & Engineering">Tech &amp; Engineering</option>
+            <option value="Ethics of AI">Ethics of AI</option>
+          </select>
+          <input required id="inp-date" type="text" placeholder="Date / Term (e.g. Spring 2027) *" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+        </div>
+        <input required id="inp-summary" type="text" placeholder="Short summary *" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+        <textarea required id="inp-description" rows="4" placeholder="Detailed methodology & context *" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg resize-none"></textarea>
+        <input id="inp-metrics" type="text" placeholder="Key metrics / outcomes (optional)" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+        <input id="inp-tags" type="text" placeholder="Tags (comma-separated, e.g. Python, AI Ethics)" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input id="inp-attachment-label" type="text" placeholder="Attachment Label (e.g. Research Poster)" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+          <input id="inp-attachment-url" type="text" placeholder="Attachment File or URL (e.g. ./my_poster.pdf or Google Drive link)" class="w-full px-3.5 py-2.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[13px] focus:outline-none focus:border-ink dark:focus:border-stoneBg" />
+        </div>
+        <div class="pt-2 flex justify-end gap-3">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2 text-[11px] uppercase tracking-[0.1em] font-semibold text-muted dark:text-stoneBg/70 hover:text-ink dark:hover:text-stoneBg">Cancel</button>
+          <button type="submit" class="px-5 py-2 bg-ink text-stoneBg dark:bg-stoneBg dark:text-stoneDark text-[11px] uppercase tracking-[0.1em] font-semibold hover:opacity-80">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_PROJECTS = [
+      {
+        id: 'ai-water-cost',
+        title: 'Why Data Center Location Matters: The Hidden Water Cost of AI',
+        category: 'Ethics of AI',
+        date: '2026–2027',
+        summary: 'Investigating water and energy footprints of AI data center cooling systems across U.S. climates and their ethical water governance implications.',
+        description: 'Conducted at the Carl G. Grefenstette Center for Ethics in Science, Technology, and Law at Duquesne University.\n\nAnalyzed mechanical cooling requirements for a 100MW load using ASHRAE bin method frameworks, comparing Phoenix (hot-dry) vs. Chicago (cold-humid). Evaluated four water insecurity concerns regarding AI infrastructure: democratization of water governance, rising utility costs, reduced resilience, and cross-scale water demand.',
+        metrics: '30–50% cooling share of total data center energy · 23.5%–60.8% annual energy savings via optimal chilled water settings · Phoenix highest vs. Chicago lowest water/energy use.',
+        tags: ['AI Ethics', 'Grefenstette Center', 'Water Governance', 'ASHRAE', 'Sustainability'],
+        attachments: [
+          { label: 'Research Poster (PDF)', url: './poster_AIresearchFinal.pdf' }
+        ]
+      },
+      {
+        id: 'remote-sensing-turbidity',
+        title: 'Remote Sensing of Turbidity in Smaller Rivers',
+        category: 'Tech & Engineering',
+        date: 'Sept 2025 – Present',
+        summary: 'MATLAB CNN trained on Sentinel-2 multispectral imagery via Python & Google Earth Engine to monitor the Olifants River non-invasively.',
+        description: 'Developed with David M. Kahler at Duquesne University for Kruger National Park, South Africa. Exported 12-band Sentinel-2 imagery using Python and the Google Earth Engine API, paired with in-situ turbidity sensor data to train a Convolutional Neural Network in MATLAB.\n\nPresented findings at the Duquesne University Undergraduate Research and Scholarship Symposium (April 2026).',
+        metrics: 'Model 1 RMSE: 10.81 NTU (16 images) · Model 2 RMSE: 15.33 NTU (80 augmented images).',
+        tags: ['MATLAB', 'CNN', 'Python', 'Google Earth Engine', 'Sentinel-2'],
+        attachments: [
+          { label: 'URSS Poster (PDF)', url: './poster_urss.pdf' }
+        ]
+      },
+      {
+        id: 'limpopo-water-research',
+        title: 'Limpopo Research Project',
+        category: 'Tech & Engineering',
+        date: 'March 2026',
+        summary: 'Hydro-geophysical assessments, water sampling, lab analysis, and community interviews in rural Venda, South Africa.',
+        description: 'Field research addressing high salinity in the rural Venda Area (Limpopo Basin) of South Africa. Conducted hydro-geophysical assessments and water sampling, performed laboratory chemical analysis against potable water standards, and interviewed village leaders to correlate water quality with public health and local infrastructure conditions.',
+        metrics: 'Correlated lab-quantified water salinity profiles with public health and rural infrastructure conditions.',
+        tags: ['Hydro-Geophysics', 'Water Sampling', 'Lab Analysis', 'Community Interviews'],
+        attachments: []
+      },
+      {
+        id: 'fluoride-removal',
+        title: 'Fluoride Removal Research Project',
+        category: 'Tech & Engineering',
+        date: 'Jan – May 2025',
+        summary: 'Novel drinking water defluorination methodology using augmented bentonite clay in the Duquesne Environmental Science Research Lab.',
+        description: 'Designed and executed controlled laboratory experiments in the Duquesne Environmental Science Research Lab to defluorinate drinking water using augmented bentonite clay. Analyzed water samples with advanced instrumentation to measure fluoride levels pre- and post-treatment.',
+        metrics: 'Established repeatable pre-/post-treatment defluorination protocol using low-cost adsorbent.',
+        tags: ['Water Treatment', 'Bentonite Clay', 'Environmental Lab'],
+        attachments: []
+      },
+      {
+        id: 'steel-truss-bridge',
+        title: '300-Foot Steel Truss Bridge Design',
+        category: 'Tech & Engineering',
+        date: 'Dec 2025 – Spring 2026',
+        summary: '21-node, 41-member truss scaled from a balsa wood model using the Direct Stiffness Method in MATLAB and A588 Weathering Steel.',
+        description: 'Final structural design report for CIVE/MECH 202 (Mechanics of Materials) targeting a 300-foot span for the City of Pittsburgh. Applied the Direct Stiffness Method in MATLAB under concentrated and distributed bottom-chord loading, scaled with the Valdivia truss solver, and selected ASTM A588 Weathering Steel for corrosion resistance and reduced maintenance.',
+        metrics: 'Total weight: 604.6 kips (max 1,500 kips) · Est. cost: $2,028,722 · Min FOS: 5.31 (req. 1.5) · Max deflection < 3.0 in.',
+        tags: ['MATLAB', 'Direct Stiffness Method', 'A588 Steel', 'Structural Engineering'],
+        attachments: [
+          { label: 'Design Report (PDF)', url: './MOFM_FinalProject_DirectStiffness_Report1.pdf' },
+          { label: 'Presentation (PDF)', url: './bridge_presentation.pdf' }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'rachele_editorial_projects_v6';
+    let projects = [];
+    let currentFilter = 'All';
+
+    function loadProjects() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          // Sync default attachments by id so cached localStorage never strips or breaks PDF links
+          projects = parsed.map(proj => {
+            const def = DEFAULT_PROJECTS.find(d => d.id === proj.id);
+            if (def && def.attachments && def.attachments.length > 0) {
+              return { ...proj, attachments: def.attachments };
+            }
+            return proj;
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+        } else {
+          projects = [...DEFAULT_PROJECTS];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+        }
+      } catch (e) {
+        projects = [...DEFAULT_PROJECTS];
+      }
+    }
+
+    function saveProjects() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(projects)); } catch (e) {}
+    }
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = currentFilter === 'All' ? projects : projects.filter(p => p.category === currentFilter);
+
+      document.getElementById('count-all').textContent = `(${projects.length})`;
+      document.getElementById('count-tech').textContent = `(${projects.filter(p => p.category === 'Tech & Engineering').length})`;
+      document.getElementById('count-ethics').textContent = `(${projects.filter(p => p.category === 'Ethics of AI').length})`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-xs uppercase tracking-[0.12em] text-muted dark:text-stoneBg/60">No projects in this category yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p, idx) => {
+        const attachmentsHtml = (p.attachments && p.attachments.length > 0)
+          ? `<div class="flex flex-wrap gap-2 mb-4">
+              ${p.attachments.map(att => `
+                <a href="${escapeHtml(att.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] bg-ink text-stoneBg dark:bg-stoneBg dark:text-stoneDark border border-ink dark:border-stoneBg group-hover:bg-stoneBg group-hover:text-ink dark:group-hover:bg-stoneDark dark:group-hover:text-stoneBg hover:opacity-80 transition-all">
+                  <i data-lucide="file-text" class="w-3 h-3"></i>
+                  <span>${escapeHtml(att.label)}</span>
+                  <span>↗</span>
+                </a>
+              `).join('')}
+            </div>`
+          : '';
+
+        return `
+        <article onclick="openDetailModal('${escapeHtml(p.id)}')" class="group cursor-pointer bg-stoneCard dark:bg-stoneDarkCard border border-ink/80 dark:border-stoneBg/40 p-6 flex flex-col justify-between hover:bg-ink hover:text-stoneBg dark:hover:bg-stoneBg dark:hover:text-stoneDark transition-colors duration-200">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.1em] opacity-65 mb-4">
+              <span>${String(idx + 1).padStart(2, '0')} / ${escapeHtml(p.category)}</span>
+              <span>${escapeHtml(p.date)}</span>
+            </div>
+            <h3 class="text-[17px] font-semibold tracking-[-0.02em] leading-snug mb-3">
+              ${escapeHtml(p.title)}
+            </h3>
+            <p class="text-[12.5px] leading-relaxed opacity-80 mb-5">
+              ${escapeHtml(p.summary)}
+            </p>
+          </div>
+          <div>
+            ${attachmentsHtml}
+            <div class="pt-3.5 border-t border-current/20 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.08em]">
+              <span class="group-hover:underline underline-offset-4">View Case Study</span>
+              <span>↗</span>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    document.querySelectorAll('.filter-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-tab').forEach(b => {
+          b.className = 'filter-tab px-3 py-1.5 border border-ink/30 dark:border-stoneBg/30 hover:border-ink dark:hover:border-stoneBg transition-colors';
+        });
+        btn.className = 'filter-tab px-3 py-1.5 border border-ink dark:border-stoneBg bg-ink text-stoneBg dark:bg-stoneBg dark:text-stoneDark transition-colors';
+        renderProjects();
+      });
+    });
+
+    function openDetailModal(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modal-category').textContent = p.category;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-date').textContent = p.date;
+      document.getElementById('modal-description').textContent = p.description;
+      const mWrap = document.getElementById('modal-metrics-wrap');
+      if (p.metrics) {
+        mWrap.classList.remove('hidden');
+        document.getElementById('modal-metrics').textContent = p.metrics;
+      } else {
+        mWrap.classList.add('hidden');
+      }
+
+      const attWrap = document.getElementById('modal-attachments-wrap');
+      const attContainer = document.getElementById('modal-attachments');
+      if (p.attachments && p.attachments.length > 0) {
+        attWrap.classList.remove('hidden');
+        attContainer.innerHTML = p.attachments.map(att => `
+          <a href="${escapeHtml(att.url)}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-ink dark:border-stoneBg bg-ink text-stoneBg dark:bg-stoneBg dark:text-stoneDark text-[11px] font-semibold uppercase tracking-[0.08em] hover:opacity-80 transition-opacity">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span>${escapeHtml(att.label)} — Open PDF ↗</span>
+          </a>
+        `).join('');
+      } else {
+        attWrap.classList.add('hidden');
+        attContainer.innerHTML = '';
+      }
+
+      document.getElementById('modal-tags').innerHTML = (p.tags || [])
+        .map(t => `<span class="px-2 py-0.5 bg-stoneCard dark:bg-stoneDarkCard border border-ink/30 dark:border-stoneBg/30 text-[10px] uppercase tracking-[0.08em] font-medium">${escapeHtml(t)}</span>`).join('');
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('open-add-project-btn').addEventListener('click', () => {
+      const modal = document.getElementById('add-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    function closeAddModal() {
+      const modal = document.getElementById('add-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('add-project-form').reset();
+    }
+
+    document.getElementById('add-project-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const attUrl = document.getElementById('inp-attachment-url').value.trim();
+      const attLabel = document.getElementById('inp-attachment-label').value.trim() || 'Open PDF';
+      const attachments = attUrl ? [{ label: attLabel, url: attUrl }] : [];
+
+      projects.unshift({
+        id: 'custom-' + Date.now(),
+        title: document.getElementById('inp-title').value.trim(),
+        category: document.getElementById('inp-category').value,
+        date: document.getElementById('inp-date').value.trim(),
+        summary: document.getElementById('inp-summary').value.trim(),
+        description: document.getElementById('inp-description').value.trim(),
+        metrics: document.getElementById('inp-metrics').value.trim(),
+        tags: document.getElementById('inp-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+        attachments
+      });
+      saveProjects();
+      closeAddModal();
+      renderProjects();
+    });
+
+    ['detail-modal', 'add-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          e.target.classList.add('hidden');
+          e.target.classList.remove('flex');
+        }
+      });
+    });
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('rl_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+    if (localStorage.getItem('rl_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }));
+
+    function copyEmail() {
+      const el = document.createElement('textarea');
+      el.value = 'lavagnor@duq.edu';
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      const label = document.getElementById('copy-label');
+      label.textContent = 'Copied';
+      setTimeout(() => label.textContent = 'Copy', 2000);
+    }
+
+    loadProjects();
+    renderProjects();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
